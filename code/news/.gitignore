@@ -15,3 +15,6 @@ db.sqlite3-journal
 
 # Системне
 .DS_Store
+
+# Зібрана статика
+staticfiles/
