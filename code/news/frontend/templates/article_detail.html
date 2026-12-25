@@ -1,0 +1,55 @@
+<!-- templates/article_detail.html -->
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}{{ article.title }} &mdash; The Django Journal{% endblock title %}
+
+{% block content %}
+<article class="article">
+  <p class="article__kicker">{{ article.date|date:"j F Y" }}</p>
+  <h1 class="article__headline">{{ article.title }}</h1>
+  <p class="article__byline">by {{ article.author.get_full_name|default:article.author.username }}</p>
+
+  <div class="article__body">
+    {{ article.body|linebreaks }}
+  </div>
+
+  <p class="article__tools">
+    <a href="{% url 'article_list' %}">&larr; Back to the front page</a>
+    {% if article.author.pk == request.user.pk or request.user.is_superuser %}
+    <a href="{% url 'article_edit' article.pk %}">Edit</a>
+    <a href="{% url 'article_delete' article.pk %}">Delete</a>
+    {% endif %}
+  </p>
+</article>
+
+<section class="letters">
+  <h2 class="letters__title">Letters to the Editor</h2>
+
+  {% for comment in article.comment_set.all %}
+  <div class="letter">
+    <p class="letter__author">{{ comment.author.get_full_name|default:comment.author.username }}</p>
+    <p class="letter__text">{{ comment.comment }}</p>
+  </div>
+  {% empty %}
+  <p class="letters__empty">No letters on this one yet.</p>
+  {% endfor %}
+</section>
+
+<section class="compose">
+  {% if user.is_authenticated %}
+  <h3 class="compose__title">Write a letter</h3>
+  <form action="" method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <button class="btn btn-ink" type="submit">Send</button>
+  </form>
+  {% else %}
+  <h3 class="compose__title">Write a letter</h3>
+  <p class="compose__locked">
+    <a href="{% url 'login' %}">Log in</a> or
+    <a href="{% url 'signup' %}">sign up</a> to leave a letter.
+  </p>
+  {% endif %}
+</section>
+{% endblock content %}

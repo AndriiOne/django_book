@@ -1,0 +1,51 @@
+<!-- templates/article_list.html -->
+{% extends "base.html" %}
+
+{% block title %}Front page &mdash; The Django Journal{% endblock title %}
+
+{% block content %}
+<section class="frontpage">
+  {% for article in article_list %}
+  <article class="story{% if forloop.first %} story--lead{% elif forloop.counter|divisibleby:2 %} story--ruled{% endif %}">
+
+    <p class="story__kicker">{{ article.date|date:"j F Y" }}</p>
+
+    <h2 class="story__headline">
+      <a href="{{ article.get_absolute_url }}">{{ article.title }}</a>
+    </h2>
+
+    <p class="story__byline">by {{ article.author.get_full_name|default:article.author.username }}</p>
+
+    <p class="story__excerpt">
+      {% if forloop.first %}
+      {{ article.body|truncatewords:70 }}
+      {% else %}
+      {{ article.body|truncatewords:32 }}
+      {% endif %}
+    </p>
+
+    <p class="story__footer">
+      <a class="story__more" href="{{ article.get_absolute_url }}">Continue reading &rarr;</a>
+      <span class="story__letters">
+        {% with n=article.comment_set.count %}
+        {{ n }} letter{{ n|pluralize }}
+        {% endwith %}
+      </span>
+      {% if article.author.pk == request.user.pk or request.user.is_superuser %}
+      <span class="story__admin">
+        <a href="{% url 'article_edit' article.pk %}">Edit</a>
+        &middot;
+        <a href="{% url 'article_delete' article.pk %}">Delete</a>
+      </span>
+      {% endif %}
+    </p>
+
+  </article>
+  {% empty %}
+  <article class="story story--lead">
+    <h2 class="story__headline">No articles yet</h2>
+    <p class="story__excerpt">The presses are warm but the page is empty.</p>
+  </article>
+  {% endfor %}
+</section>
+{% endblock content %}

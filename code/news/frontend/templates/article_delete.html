@@ -1,0 +1,18 @@
+<!-- templates/article_delete.html -->
+{% extends "base.html" %}
+
+{% block title %}Delete &mdash; The Django Journal{% endblock title %}
+
+{% block content %}
+<div class="page">
+  <h1 class="page__title">Delete article</h1>
+  <p style="text-align:center;">
+    Are you sure you want to delete &ldquo;{{ article.title }}&rdquo;?
+  </p>
+  <form action="" method="post" style="text-align:center; margin-top:1.4rem;">
+    {% csrf_token %}
+    <button class="btn btn-ink" type="submit">Yes, delete it</button>
+    <a class="btn-quiet" href="{{ article.get_absolute_url }}">Keep it</a>
+  </form>
+</div>
+{% endblock content %}

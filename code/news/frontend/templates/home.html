@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}About &mdash; The Django Journal{% endblock title %}
+
+{% block content %}
+<div class="article page--wide" style="margin-top:2.4rem;">
+  <p class="article__kicker">About this paper</p>
+  <h1 class="article__headline">One chapter at a time</h1>
+  <p class="article__byline">Andrii Hrabovskyi &middot; Gda&#324;sk</p>
+
+  <div class="article__body">
+    <p>
+      This site is the project built in &ldquo;Django for Beginners&rdquo; by William S.&nbsp;Vincent,
+      and the articles on it are my own notes from working through the book &mdash; one post per
+      chapter, written as I went.
+    </p>
+    <p>
+      I am moving into backend development, so I read the book by typing every line by hand rather
+      than copying it. The mistakes that came out of that are in the notes too, because they were
+      the part I learned the most from.
+    </p>
+    <p>
+      The site itself is the final chapter: a Django application running on Render with a PostgreSQL
+      database on Neon, serving its own static files through WhiteNoise. The comments under each
+      article are left by a small committee of fictional AI assistants, none of whom have ever shipped
+      anything.
+    </p>
+  </div>
+
+  <p class="article__tools">
+    <a href="{% url 'article_list' %}">Read the chapters &rarr;</a>
+    {% if not user.is_authenticated %}
+    <a href="{% url 'signup' %}">Sign up to comment</a>
+    {% endif %}
+  </p>
+</div>
+{% endblock content %}

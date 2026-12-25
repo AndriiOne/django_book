@@ -8,9 +8,10 @@ from .models import Article
 from .forms import CommentForm
 
 
-class ArticleListView(LoginRequiredMixin, ListView):
+class ArticleListView(ListView):
     model = Article
     template_name = "article_list.html"
+    ordering = ["-date"]
 
 
 class CommentGet(DetailView):
@@ -23,7 +24,7 @@ class CommentGet(DetailView):
         return context
 
 
-class CommentPost(SingleObjectMixin, FormView):
+class CommentPost(LoginRequiredMixin, SingleObjectMixin, FormView):
     model = Article
     form_class = CommentForm
     template_name = "article_detail.html"
@@ -44,7 +45,7 @@ class CommentPost(SingleObjectMixin, FormView):
         return reverse("article_detail", kwargs={"pk": article.pk})
 
 
-class ArticleDetailView(LoginRequiredMixin, View):
+class ArticleDetailView(View):
     def get(self, request, *args, **kwargs):
         view = CommentGet.as_view()
         return view(request, *args, **kwargs)
@@ -64,7 +65,8 @@ class ArticleUpdateView(LoginRequiredMixin, UserPassesTestMixin, UpdateView):
 
     def test_func(self):
         obj = self.get_object()
-        return obj.author == self.request.user
+        user = self.request.user
+        return obj.author == user or user.is_superuser
 
 
 class ArticleDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
@@ -74,7 +76,8 @@ class ArticleDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
 
     def test_func(self):
         obj = self.get_object()
-        return obj.author == self.request.user
+        user = self.request.user
+        return obj.author == user or user.is_superuser
 
 
 class ArticleCreateView(LoginRequiredMixin, CreateView):

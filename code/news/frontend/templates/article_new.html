@@ -1,0 +1,17 @@
+<!-- templates/article_new.html -->
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}New article &mdash; The Django Journal{% endblock title %}
+
+{% block content %}
+<div class="page page--wide">
+  <h1 class="page__title">New article</h1>
+  <form action="" method="post">
+    {% csrf_token %}
+    {{ form|crispy }}
+    <button class="btn btn-ink" type="submit">Publish</button>
+    <a class="btn-quiet" href="{% url 'article_list' %}">Cancel</a>
+  </form>
+</div>
+{% endblock content %}
