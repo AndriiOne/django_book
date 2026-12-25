@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ lang }}">
 
 <head>
   <meta charset="utf-8">
@@ -20,31 +20,50 @@
 <body>
   <header class="masthead">
     <div class="masthead__flag">
-      <span>Building in public</span>
-      <span>Gda&#324;sk, Poland</span>
-      <span>{% now "l, j F Y" %}</span>
+      <span class="masthead__lang">
+        {{ ui.flag_line }}
+        <a class="flag{% if lang == 'en' %} flag--on{% endif %}" href="?lang=en"
+          title="English" aria-label="English">
+          <svg viewBox="0 0 60 30" aria-hidden="true">
+            <clipPath id="uk-diag">
+              <path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z" />
+            </clipPath>
+            <rect width="60" height="30" fill="#012169" />
+            <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6" />
+            <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-diag)"
+              stroke="#C8102E" stroke-width="4" />
+            <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10" />
+            <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6" />
+          </svg>
+        </a>
+        <a class="flag{% if lang == 'uk' %} flag--on{% endif %}" href="?lang=uk"
+          title="Українська" aria-label="Українська">
+          <svg viewBox="0 0 60 30" aria-hidden="true">
+            <rect width="60" height="15" fill="#0057B7" />
+            <rect y="15" width="60" height="15" fill="#FFD700" />
+          </svg>
+        </a>
+      </span>
+      <span>{% now "l, j E Y" %}</span>
     </div>
 
     <a class="masthead__title" href="{% url 'article_list' %}">The Django Journal</a>
 
-    <p class="masthead__strap">
-      Notes from working through &ldquo;Django for Beginners&rdquo; by William S.&nbsp;Vincent
-      &mdash; one chapter at a time, in public.
-    </p>
+    <p class="masthead__strap">{{ ui.strap }}</p>
 
     <nav class="masthead__nav">
-      <a href="{% url 'article_list' %}">Front page</a>
-      <a href="{% url 'home' %}">About</a>
+      <a href="{% url 'article_list' %}">{{ ui.front_page }}</a>
+      <a href="{% url 'home' %}">{{ ui.about }}</a>
       {% if user.is_authenticated %}
-      <a href="{% url 'article_new' %}">New article</a>
+      <a href="{% url 'article_new' %}">{{ ui.new_article }}</a>
       <a class="is-you" href="{% url 'password_change' %}">{{ user.username }}</a>
       <form method="post" action="{% url 'logout' %}">
         {% csrf_token %}
-        <button type="submit">Log out</button>
+        <button type="submit">{{ ui.log_out }}</button>
       </form>
       {% else %}
-      <a href="{% url 'login' %}">Log in</a>
-      <a href="{% url 'signup' %}">Sign up</a>
+      <a href="{% url 'login' %}">{{ ui.log_in }}</a>
+      <a href="{% url 'signup' %}">{{ ui.sign_up }}</a>
       {% endif %}
     </nav>
   </header>
@@ -55,7 +74,7 @@
   </main>
 
   <footer class="colophon">
-    The Django Journal &middot; Built with Django while reading the book
+    The Django Journal &middot; {{ ui.colophon }}
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

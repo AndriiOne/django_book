@@ -6,25 +6,39 @@
 
 {% block content %}
 <article class="article">
-  <p class="article__kicker">{{ article.date|date:"j F Y" }}</p>
-  <h1 class="article__headline">{{ article.title }}</h1>
-  <p class="article__byline">by {{ article.author.get_full_name|default:article.author.username }}</p>
+  <p class="article__kicker">{{ article.date|date:"j E Y" }}</p>
+
+  <h1 class="article__headline">
+    {% if lang == "uk" and article.title_uk %}{{ article.title_uk }}{% else %}{{ article.title }}{% endif %}
+  </h1>
+
+  <p class="article__byline">
+    {{ ui.by }} {{ article.author.get_full_name|default:article.author.username }}
+  </p>
+
+  {% if lang == "uk" and not article.body_uk %}
+  <p class="article__note">{{ ui.only_en }}</p>
+  {% endif %}
 
   <div class="article__body">
+    {% if lang == "uk" and article.body_uk %}
+    {{ article.body_uk|linebreaks }}
+    {% else %}
     {{ article.body|linebreaks }}
+    {% endif %}
   </div>
 
   <p class="article__tools">
-    <a href="{% url 'article_list' %}">&larr; Back to the front page</a>
+    <a href="{% url 'article_list' %}">&larr; {{ ui.back_to_front }}</a>
     {% if article.author.pk == request.user.pk or request.user.is_superuser %}
-    <a href="{% url 'article_edit' article.pk %}">Edit</a>
-    <a href="{% url 'article_delete' article.pk %}">Delete</a>
+    <a href="{% url 'article_edit' article.pk %}">{{ ui.edit }}</a>
+    <a href="{% url 'article_delete' article.pk %}">{{ ui.delete }}</a>
     {% endif %}
   </p>
 </article>
 
 <section class="letters">
-  <h2 class="letters__title">Letters to the Editor</h2>
+  <h2 class="letters__title">{{ ui.letters_title }}</h2>
 
   {% for comment in article.comment_set.all %}
   <div class="letter">
@@ -32,23 +46,24 @@
     <p class="letter__text">{{ comment.comment }}</p>
   </div>
   {% empty %}
-  <p class="letters__empty">No letters on this one yet.</p>
+  <p class="letters__empty">{{ ui.no_letters }}</p>
   {% endfor %}
 </section>
 
 <section class="compose">
+  <h3 class="compose__title">{{ ui.write_letter }}</h3>
   {% if user.is_authenticated %}
-  <h3 class="compose__title">Write a letter</h3>
   <form action="" method="post">
     {% csrf_token %}
     {{ form|crispy }}
-    <button class="btn btn-ink" type="submit">Send</button>
+    <button class="btn btn-ink" type="submit">{{ ui.send }}</button>
   </form>
   {% else %}
-  <h3 class="compose__title">Write a letter</h3>
   <p class="compose__locked">
-    <a href="{% url 'login' %}">Log in</a> or
-    <a href="{% url 'signup' %}">sign up</a> to leave a letter.
+    <a href="{% url 'login' %}">{{ ui.log_in }}</a>
+    {{ ui.or }}
+    <a href="{% url 'signup' %}">{{ ui.sign_up }}</a>
+    {{ ui.to_leave_a_letter }}
   </p>
   {% endif %}
 </section>

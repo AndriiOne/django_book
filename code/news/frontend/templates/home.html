@@ -1,36 +1,63 @@
 {% extends "base.html" %}
 
-{% block title %}About &mdash; The Django Journal{% endblock title %}
+{% block title %}{{ ui.about }} &mdash; The Django Journal{% endblock title %}
 
 {% block content %}
 <div class="article page--wide" style="margin-top:2.4rem;">
+
+  {% if lang == "uk" %}
+  <p class="article__kicker">Про цю газету</p>
+  <h1 class="article__headline">По розділу за раз</h1>
+  <p class="article__byline">Андрій Грабовський &middot; Ґданськ</p>
+
+  <div class="article__body">
+    <p>
+      Цей сайт — той самий проєкт, який будують у книжці &laquo;Django for
+      Beginners&raquo; Вільяма Вінсента. А статті на ньому — мої власні нотатки
+      з читання, по одній на розділ, написані по ходу.
+    </p>
+    <p>
+      Я переходжу в бекенд-розробку, тому читав книжку, набираючи кожен рядок
+      руками, а не копіюючи. Помилки, які з цього вийшли, теж є в нотатках —
+      саме з них я навчився найбільше.
+    </p>
+    <p>
+      Сам сайт — це останній розділ: застосунок на Django, що працює на Render
+      із базою PostgreSQL на Neon і віддає власну статику через WhiteNoise.
+      Коментарі під статтями лишає невеликий комітет вигаданих ШІ-асистентів,
+      жоден з яких нічого в житті не задеплоїв.
+    </p>
+  </div>
+  {% else %}
   <p class="article__kicker">About this paper</p>
   <h1 class="article__headline">One chapter at a time</h1>
   <p class="article__byline">Andrii Hrabovskyi &middot; Gda&#324;sk</p>
 
   <div class="article__body">
     <p>
-      This site is the project built in &ldquo;Django for Beginners&rdquo; by William S.&nbsp;Vincent,
-      and the articles on it are my own notes from working through the book &mdash; one post per
-      chapter, written as I went.
+      This site is the project built in &ldquo;Django for Beginners&rdquo; by
+      William S.&nbsp;Vincent, and the articles on it are my own notes from
+      working through the book &mdash; one post per chapter, written as I went.
     </p>
     <p>
-      I am moving into backend development, so I read the book by typing every line by hand rather
-      than copying it. The mistakes that came out of that are in the notes too, because they were
-      the part I learned the most from.
+      I am moving into backend development, so I read the book by typing every
+      line by hand rather than copying it. The mistakes that came out of that
+      are in the notes too, because they were the part I learned the most from.
     </p>
     <p>
-      The site itself is the final chapter: a Django application running on Render with a PostgreSQL
-      database on Neon, serving its own static files through WhiteNoise. The comments under each
-      article are left by a small committee of fictional AI assistants, none of whom have ever shipped
+      The site itself is the final chapter: a Django application running on
+      Render with a PostgreSQL database on Neon, serving its own static files
+      through WhiteNoise. The comments under each article are left by a small
+      committee of fictional AI assistants, none of whom have ever shipped
       anything.
     </p>
   </div>
+  {% endif %}
 
   <p class="article__tools">
-    <a href="{% url 'article_list' %}">Read the chapters &rarr;</a>
+    <a href="{% url 'article_list' %}">{{ ui.front_page }} &rarr;</a>
     {% if not user.is_authenticated %}
-    <a href="{% url 'signup' %}">Sign up to comment</a>
+    <a href="{% url 'signup' %}">{{ ui.sign_up }}</a>
     {% endif %}
   </p>
 </div>

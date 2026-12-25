@@ -1,41 +1,41 @@
 <!-- templates/article_list.html -->
 {% extends "base.html" %}
 
-{% block title %}Front page &mdash; The Django Journal{% endblock title %}
+{% block title %}{{ ui.front_page }} &mdash; The Django Journal{% endblock title %}
 
 {% block content %}
 <section class="frontpage">
   {% for article in article_list %}
   <article class="story{% if forloop.first %} story--lead{% elif forloop.counter|divisibleby:2 %} story--ruled{% endif %}">
 
-    <p class="story__kicker">{{ article.date|date:"j F Y" }}</p>
+    <p class="story__kicker">{{ article.date|date:"j E Y" }}</p>
 
     <h2 class="story__headline">
-      <a href="{{ article.get_absolute_url }}">{{ article.title }}</a>
+      <a href="{{ article.get_absolute_url }}">
+        {% if lang == "uk" and article.title_uk %}{{ article.title_uk }}{% else %}{{ article.title }}{% endif %}
+      </a>
     </h2>
 
-    <p class="story__byline">by {{ article.author.get_full_name|default:article.author.username }}</p>
+    <p class="story__byline">
+      {{ ui.by }} {{ article.author.get_full_name|default:article.author.username }}
+    </p>
 
     <p class="story__excerpt">
-      {% if forloop.first %}
-      {{ article.body|truncatewords:70 }}
+      {% if lang == "uk" and article.body_uk %}
+      {% if forloop.first %}{{ article.body_uk|truncatewords:70 }}{% else %}{{ article.body_uk|truncatewords:32 }}{% endif %}
       {% else %}
-      {{ article.body|truncatewords:32 }}
+      {% if forloop.first %}{{ article.body|truncatewords:70 }}{% else %}{{ article.body|truncatewords:32 }}{% endif %}
       {% endif %}
     </p>
 
     <p class="story__footer">
-      <a class="story__more" href="{{ article.get_absolute_url }}">Continue reading &rarr;</a>
-      <span class="story__letters">
-        {% with n=article.comment_set.count %}
-        {{ n }} letter{{ n|pluralize }}
-        {% endwith %}
-      </span>
+      <a class="story__more" href="{{ article.get_absolute_url }}">{{ ui.continue_reading }} &rarr;</a>
+      <span class="story__letters">{{ ui.letters }}: {{ article.comment_set.count }}</span>
       {% if article.author.pk == request.user.pk or request.user.is_superuser %}
       <span class="story__admin">
-        <a href="{% url 'article_edit' article.pk %}">Edit</a>
+        <a href="{% url 'article_edit' article.pk %}">{{ ui.edit }}</a>
         &middot;
-        <a href="{% url 'article_delete' article.pk %}">Delete</a>
+        <a href="{% url 'article_delete' article.pk %}">{{ ui.delete }}</a>
       </span>
       {% endif %}
     </p>
@@ -43,8 +43,8 @@
   </article>
   {% empty %}
   <article class="story story--lead">
-    <h2 class="story__headline">No articles yet</h2>
-    <p class="story__excerpt">The presses are warm but the page is empty.</p>
+    <h2 class="story__headline">{{ ui.no_articles }}</h2>
+    <p class="story__excerpt">{{ ui.no_articles_lead }}</p>
   </article>
   {% endfor %}
 </section>

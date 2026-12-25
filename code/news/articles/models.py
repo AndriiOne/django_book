@@ -6,6 +6,8 @@ from django.urls import reverse
 class Article(models.Model):
     title = models.CharField(max_length=255)
     body = models.TextField()
+    title_uk = models.CharField(max_length=255, blank=True)
+    body_uk = models.TextField(blank=True)
     date = models.DateTimeField(auto_now_add=True)
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL,
