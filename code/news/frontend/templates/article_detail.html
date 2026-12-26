@@ -2,7 +2,7 @@
 {% extends "base.html" %}
 {% load crispy_forms_tags %}
 
-{% block title %}{{ article.title }} &mdash; The Django Journal{% endblock title %}
+{% block title %}{% if lang == "uk" and article.title_uk %}{{ article.title_uk }}{% else %}{{ article.title }}{% endif %} &mdash; The Django Journal{% endblock title %}
 
 {% block content %}
 <article class="article">

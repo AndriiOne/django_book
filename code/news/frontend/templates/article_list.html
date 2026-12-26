@@ -30,7 +30,7 @@
 
     <p class="story__footer">
       <a class="story__more" href="{{ article.get_absolute_url }}">{{ ui.continue_reading }} &rarr;</a>
-      <span class="story__letters">{{ ui.letters }}: {{ article.comment_set.count }}</span>
+      <span class="story__letters">{{ ui.letters }}: {{ article.comment_count }}</span>
       {% if article.author.pk == request.user.pk or request.user.is_superuser %}
       <span class="story__admin">
         <a href="{% url 'article_edit' article.pk %}">{{ ui.edit }}</a>

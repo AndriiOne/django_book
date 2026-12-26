@@ -1,4 +1,5 @@
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.db.models import Count
 from django.views import View
 from django.views.generic import ListView, DetailView, FormView
 from django.views.generic.detail import SingleObjectMixin
@@ -9,7 +10,9 @@ from .forms import CommentForm
 
 
 class ArticleListView(ListView):
-    model = Article
+    queryset = Article.objects.select_related("author").annotate(
+        comment_count=Count("comment")
+    )
     template_name = "article_list.html"
     ordering = ["-date"]
 
